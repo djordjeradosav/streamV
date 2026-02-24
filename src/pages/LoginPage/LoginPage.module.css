@@ -1,0 +1,215 @@
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+}
+
+/* Ambient glow */
+.ambience {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      ellipse 80% 60% at 15% 80%,
+      rgba(224, 32, 32, 0.07) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 85% 15%,
+      rgba(200, 255, 0, 0.04) 0%,
+      transparent 55%
+    );
+  pointer-events: none;
+}
+
+/* Subtle grid */
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  background: rgba(18, 18, 26, 0.82);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 52px 48px;
+  width: 100%;
+  max-width: 440px;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 38px;
+  letter-spacing: 5px;
+  color: var(--red);
+  text-shadow: 0 0 40px var(--red-glow);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.tagline {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 44px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.formGroup {
+  margin-bottom: 18px;
+}
+
+.label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 16px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input:focus {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 3px rgba(224, 32, 32, 0.1);
+}
+
+.input::placeholder {
+  color: var(--muted2);
+}
+
+.submitBtn {
+  width: 100%;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 15px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  margin-top: 26px;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+  box-shadow: 0 4px 22px var(--red-glow);
+}
+
+.submitBtn:hover {
+  background: #f02828;
+  box-shadow: 0 10px 36px var(--red-glow);
+  transform: translateY(-1px);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider span {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.guestBtn {
+  width: 100%;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: var(--radius);
+  padding: 13px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.guestBtn:hover {
+  border-color: var(--border2);
+  color: var(--text);
+  background: var(--surface2);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 26px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footerLink {
+  color: var(--accent);
+  cursor: pointer;
+  margin-left: 4px;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.footerLink:hover {
+  text-decoration: underline;
+}
+
+.error {
+  background: rgba(224, 32, 32, 0.12);
+  border: 1px solid rgba(224, 32, 32, 0.3);
+  color: #f08080;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .card {
+    padding: 36px 24px;
+  }
+}
